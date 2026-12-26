@@ -201,13 +201,13 @@ def read_file(filename, config: dict):
                 pos = -1
             if pos != -1:
                 start = pos
-            else:
-                # If not found for the first time, start from the beginning
-                if start != 0:
-                    break
+            elif snippets:
+                break
 
             if not includeSnippetDelimiters:
-                start += len(config.get("snippetStart", ""))
+                # A missing first marker means the snippet starts at the beginning.
+                if pos != -1:
+                    start += len(config["snippetStart"])
                 # Skip whitespaces until newline
                 pos = skipWhitespaces(content[start:])
                 if pos == None:
