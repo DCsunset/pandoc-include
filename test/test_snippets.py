@@ -23,6 +23,11 @@ class SnippetTests(unittest.TestCase):
     def test_missing_both_markers_in_short_file(self):
         self.assertEqual(self.extract("abc", snippetStart="BEGIN", snippetEnd="END"), "abc")
 
+    def test_end_marker_at_start_of_file(self):
+        text = "END\nAppendix"
+        self.assertEqual(self.extract(text, snippetStart="BEGIN", snippetEnd="END"), "")
+        self.assertEqual(self.extract(text, snippetEnd="END"), "")
+
     def test_multiple_snippets(self):
         text = "BEGIN\nFirst\nEND\nSkipped\nBEGIN\nSecond\nEND"
         self.assertEqual(
